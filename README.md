@@ -59,22 +59,67 @@ Adjust the schedule for the local climate. When a scheduled start time matches t
 
 ## Firmware
 
-The [Arduino sketch](firmware/APP.ino) is an original standalone source file. This archive version includes Bluetooth telemetry, an invalid-float-state message and RTC initialization. The exact revision flashed during the thesis tests is unknown. See the [firmware notes](firmware/README.md) for libraries and the Bluetooth connection.
+[APP.ino](firmware/APP.ino) is a copy of the original Arduino IDE sketch for flashing the ESP32.
+
+### Libraries
+
+| Library | Role in the sketch |
+| --- | --- |
+| `OneWire`, `DallasTemperature` | Communicate over the 1-Wire bus and read the two DS18B20 temperature probes. |
+| `Wire`, `LiquidCrystal_I2C`, `RTClib` | Communicate with the LCD2004 display and DS3231 real-time clock over I²C. |
+| `Keypad` | Read schedule entries and commands from the matrix keypad. |
+| `Preferences` | Store the clock initialization flag in nonvolatile memory. |
+| `BluetoothSerial` | Send readings to the phone and receive commands over Bluetooth Classic. |
+
+### Connecting to the app
+
+In the [Android app](mobile-app/README.md), select the paired device `ESP32_Automatic_Pump`. The controller sends water and air temperatures, the last pump start time, operating mode, pump state and schedule. The emergency-mode button sends `*` to enter emergency mode from the waiting state or to exit it.
 
 ## Mobile Application
 
-The Android interface was built in MIT App Inventor. It displays temperatures, last pump start, mode, pump state and schedule. The operator can request emergency mode over Bluetooth. Download the [source project](mobile-app/Automatic_Pump.aia) to edit the app in MIT App Inventor or the [APK](mobile-app/Automatic_Pump2.apk) to install it on Android. The [application notes](mobile-app/README.md) show the original connection, command and receive blocks. [Phone and controller during operation](mobile-app/screenshots/bluetooth-bench.jpg).
+The Android application communicates with the ESP32 controller over Bluetooth. It displays water and air temperatures, the last pump start time, operating mode, pump state and schedule. The operator can enter and exit emergency mode from the phone.
+
+### 1. Application project
+
+| File | Purpose |
+| --- | --- |
+| [Automatic_Pump.aia](mobile-app/Automatic_Pump.aia) | Source project. Open it in MIT App Inventor to edit the interface and application blocks. |
+| [Automatic_Pump2.apk](mobile-app/Automatic_Pump2.apk) | Android installation package. Download the file to your phone and open it to install the app. |
+
+### 2. How the blocks work
+
+**Bluetooth connection.** Opening the device list displays paired devices. Select `ESP32_Automatic_Pump`. Once connected, the app displays “Соединено с ESP32” (“Connected to ESP32”) and starts the receive timer.
+
+![Blocks for selecting a device, connecting and starting the timer, figure 5.12](mobile-app/blocks/connect.png)
+
+**Mode selection.** Pressing the emergency-mode button sends the character `*` to the controller. In the waiting state, this enables float-switch control independently of the schedule and temperatures. Press the button again in emergency mode to exit.
+
+![Blocks for initializing the list and sending the mode command, figure 5.13](mobile-app/blocks/mode-command.png)
+
+**Receiving measurements.** On each timer event, the app checks the connection and the number of available bytes. It splits the received text at commas. The first five fields supply the water temperature, air temperature, last start time, operating mode and pump state. The sixth field contains the schedule, with periods separating its entries.
+
+![Blocks for parsing the message and updating the display, figure 5.14](mobile-app/blocks/receive-data.png)
+
+### 3. Application interface
+
+**Before connection.** The button at the top connects to the server. Below it are the reading fields, schedule area and yellow emergency-mode button.
+
+<img src="mobile-app/screenshots/android-screen.jpg" alt="Android application before connection, figure 5.15" width="260">
+
+**During operation.** The photograph shows the phone beside the prototype display. After connection, the phone shows the readings received from the ESP32 and the schedule entered on the controller.
+
+![Phone and controller display during operation, figure 5.17](mobile-app/screenshots/bluetooth-bench.jpg)
 
 ## Prototype Photos
 
 | Control unit prototype | Temperature and level sensors | Power supply |
 | --- | --- | --- |
 | ![Control unit prototype](prototype-photos/control-unit-prototype.jpg) | ![Temperature and level sensors](prototype-photos/level-and-temperature-sensors.jpg) | ![Power supply](prototype-photos/power-supply-lm2596.jpg) |
-| Matrix keypad and LCD (Fig. 5.2b). | Sensors connected to the ESP32 on the breadboard (Fig. 5.2a). | Power supply and LM2596 step-down converter (Fig. 5.5). |
+| Matrix keypad and LCD. | Sensors connected to the ESP32 on the breadboard. | Power supply and LM2596 step-down converter. |
 
-## Testing and Results
-
-The thesis reports a scheduled pump cycle that ended when the lower float closed, a cold-start test that moved a 14:05 entry to 15:05, and a level-only emergency-mode test. The Simulink study used a 3.5 m upper threshold and a 1.0 m lower threshold. Those values belong to the model.
+| Rescheduled automatic start time | Display readings in emergency mode |
+| --- | --- |
+| ![Rescheduled automatic start time](prototype-photos/rescheduled-start.jpg) | ![Display readings in emergency mode](prototype-photos/emergency-mode-display.jpg) |
 
 ## Repository Structure
 
