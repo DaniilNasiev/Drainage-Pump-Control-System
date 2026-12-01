@@ -86,8 +86,6 @@ Android-приложение связывается с контроллером 
 | [Automatic_Pump.aia](mobile-app/Automatic_Pump.aia) | Исходный проект. Откройте его в MIT App Inventor, чтобы редактировать интерфейс и блоки приложения. |
 | [Automatic_Pump2.apk](mobile-app/Automatic_Pump2.apk) | Установочный пакет для Android. Скачайте файл на телефон и откройте его, чтобы установить приложение. |
 
-### Как построены блоки
-
 **Подключение по Bluetooth.** При открытии списка приложение показывает сопряжённые устройства. Выберите `ESP32_Automatic_Pump`. После успешного соединения появляется надпись «Соединено с ESP32» и запускается таймер приёма данных.
 
 ![Блоки выбора устройства, подключения и запуска таймера — рисунок 5.12](mobile-app/blocks/connect.png)
@@ -116,32 +114,27 @@ Android-приложение связывается с контроллером 
   <tr>
     <td colspan="2" align="center" valign="top">
       <a href="prototype-photos/control-unit-prototype.jpg"><img src="prototype-photos/control-unit-prototype.jpg" width="560" alt="ESP32, матричная клавиатура и ЖК-дисплей"></a><br>
-      <strong>Макет блока управления</strong><br>
-      <sub>ESP32, матричная клавиатура и ЖК-дисплей</sub>
+      <strong>ESP32, матричная клавиатура и ЖК-дисплей</strong>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
       <a href="prototype-photos/level-and-temperature-sensors.jpg"><img src="prototype-photos/level-and-temperature-sensors.jpg" width="320" alt="Поплавковые выключатели и температурные датчики на макетной плате"></a><br>
-      <strong>Датчики температуры и уровня</strong><br>
-      <sub>Поплавковые выключатели и температурные датчики на макетной плате</sub>
+      <strong>Датчики температуры и уровня</strong>
     </td>
     <td width="50%" align="center" valign="top">
       <a href="prototype-photos/power-supply-lm2596.jpg"><img src="prototype-photos/power-supply-lm2596.jpg" width="320" alt="Блок питания и понижающий преобразователь LM2596"></a><br>
-      <strong>Источник питания</strong><br>
-      <sub>Блок питания и понижающий преобразователь LM2596</sub>
+      <strong>Источник питания</strong>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
       <a href="prototype-photos/rescheduled-start.jpg"><img src="prototype-photos/rescheduled-start.jpg" width="210" alt="Новое время пуска на дисплее контроллера"></a><br>
-      <strong>Изменённое время автозапуска</strong><br>
-      <sub>Новое время пуска на дисплее контроллера</sub>
+      <strong>Новое время пуска на дисплее контроллера</strong>
     </td>
     <td width="50%" align="center" valign="top">
       <a href="prototype-photos/emergency-mode-display.jpg"><img src="prototype-photos/emergency-mode-display.jpg" width="210" alt="Показания датчиков и текущий режим на дисплее"></a><br>
-      <strong>Режим экстренного реагирования</strong><br>
-      <sub>Показания датчиков и текущий режим на дисплее</sub>
+      <strong>Режим экстренного реагирования</strong>
     </td>
   </tr>
 </table>
