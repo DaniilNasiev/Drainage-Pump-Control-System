@@ -83,20 +83,8 @@ The Android application communicates with the ESP32 controller over Bluetooth. I
 
 | File | Purpose |
 | --- | --- |
-| [Automatic_Pump.aia](mobile-app/Automatic_Pump.aia) | Source project. Open it in MIT App Inventor to edit the interface and application blocks. |
+| [Automatic_Pump.aia](mobile-app/Automatic_Pump.aia) | Source project. Open it in MIT App Inventor to edit the app. |
 | [Automatic_Pump2.apk](mobile-app/Automatic_Pump2.apk) | Android installation package. Download the file to your phone and open it to install the app. |
-
-**Bluetooth connection.** Opening the device list displays paired devices. Select `ESP32_Automatic_Pump`. Once connected, the app displays “Соединено с ESP32” (“Connected to ESP32”) and starts the receive timer.
-
-![Blocks for selecting a device, connecting and starting the timer, figure 5.12](mobile-app/blocks/connect.png)
-
-**Mode selection.** Pressing the emergency-mode button sends the character `*` to the controller. In the waiting state, this enables float-switch control independently of the schedule and temperatures. Press the button again in emergency mode to exit.
-
-![Blocks for initializing the list and sending the mode command, figure 5.13](mobile-app/blocks/mode-command.png)
-
-**Receiving measurements.** On each timer event, the app checks the connection and the number of available bytes. It splits the received text at commas. The first five fields supply the water temperature, air temperature, last start time, operating mode and pump state. The sixth field contains the schedule, with periods separating its entries.
-
-![Blocks for parsing the message and updating the display, figure 5.14](mobile-app/blocks/receive-data.png)
 
 ### Application interface
 
@@ -145,5 +133,5 @@ The Android application communicates with the ESP32 controller over Bluetooth. I
 | --- | --- |
 | [firmware](firmware/README.md) | Original Arduino sketch and environment notes |
 | [hardware](hardware/README.md) | Circuit schematic and bill of materials |
-| [mobile-app](mobile-app/README.md) | App Inventor project, block diagrams and interface photos |
+| [mobile-app](mobile-app/README.md) | App Inventor project, Android installation package and interface photos |
 | [prototype-photos](prototype-photos/) | Photographs of the control unit, sensors and power supply |
