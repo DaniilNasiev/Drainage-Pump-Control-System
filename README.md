@@ -6,8 +6,6 @@
 
 A breadboard controller for a submersible drainage pump. At a scheduled time, the ESP32 reads two float switches and checks the temperature of both the water and the surrounding air. A relay switches the pump, a local display shows the readings, and an Android phone can monitor the controller over Bluetooth.
 
-![Prototype with the ESP32 breadboard, LCD and matrix keypad](images/controller-bench.jpg)
-
 ## Master's Thesis
 
 *Automatic Control System for Submersible Pumps in Drainage Wells* (2024). The study covers the drainage-well model, controller design, prototype assembly and bench tests. The temperature check addresses a practical problem in seasonal drainage: the water can be above freezing while the surrounding air is already cold.
@@ -47,13 +45,14 @@ The [Arduino sketch](firmware/APP/APP.ino) is an original standalone source file
 
 ## Mobile Application
 
-The Android interface was built in MIT App Inventor. It displays temperatures, last pump start, mode, pump state and schedule. The operator can request emergency mode over Bluetooth. The [App Inventor source project](mobile-app/Automatic_Pump.aia) is included. The [application notes](mobile-app/README.md) show the original connection, command and receive blocks.
+The Android interface was built in MIT App Inventor. It displays temperatures, last pump start, mode, pump state and schedule. The operator can request emergency mode over Bluetooth. The [App Inventor source project](mobile-app/Automatic_Pump.aia) is included. The [application notes](mobile-app/README.md) show the original connection, command and receive blocks. [Phone and controller during operation](mobile-app/screenshots/bluetooth-bench.jpg).
 
 ## Prototype Photos
 
-| Sensors on the bench | Phone and controller during operation |
-| --- | --- |
-| ![Two float switches and two temperature probes connected to the breadboard](images/level-and-temperature-sensors.jpg) | ![Android telemetry beside the controller LCD](mobile-app/screenshots/bluetooth-bench.jpg) |
+| Control unit prototype | Temperature and level sensors | Power supply |
+| --- | --- | --- |
+| ![Control unit prototype](prototype-photos/control-unit-prototype.jpg) | ![Temperature and level sensors](prototype-photos/level-and-temperature-sensors.jpg) | ![Power supply](prototype-photos/power-supply-lm2596.jpg) |
+| Matrix keypad and LCD (Fig. 5.2b). | Sensors connected to the ESP32 on the breadboard (Fig. 5.2a). | Power supply and LM2596 step-down converter (Fig. 5.5). |
 
 ## Testing and Results
 
@@ -66,5 +65,5 @@ The thesis reports a scheduled pump cycle that ended when the lower float closed
 | [firmware](firmware/README.md) | Original Arduino sketch and environment notes |
 | [hardware](hardware/README.md) | Schematic, component list and connection table |
 | [mobile-app](mobile-app/README.md) | App Inventor project, block diagrams and interface photos |
-| [images](images/) | Controller and sensor photographs |
+| [prototype-photos](prototype-photos/) | Photographs of the control unit, sensors and power supply |
 | [docs](docs/) | Control logic, test observations and simulation results |

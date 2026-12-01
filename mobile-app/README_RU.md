@@ -6,7 +6,7 @@ Android-приложение связывается с контроллером 
 
 ## 1. Проект приложения
 
-[Automatic_Pump.aia](Automatic_Pump.aia) — исходный проект MIT App Inventor. Чтобы открыть его, в меню **Projects** выберите **Import project (.aia) from my computer** и укажите файл. В разделе **Designer** можно посмотреть устройство экрана, в разделе **Blocks** — логику приложения.
+[Automatic_Pump.aia](Automatic_Pump.aia) — исходный проект MIT App Inventor.
 
 ## 2. Как построены блоки
 
