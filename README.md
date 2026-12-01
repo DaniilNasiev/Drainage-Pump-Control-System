@@ -28,7 +28,7 @@ flowchart LR
 
 ## Hardware Components
 
-The ESP32-WROOM-32 reads two DS18B20 probes on one bus and two horizontal magnetic floats on separate digital inputs. The DS3231 supplies calendar time. The prototype uses a JQC-3FF-S-Z relay module and an LM2596 converter. Reference designators, component values and GPIO assignments are in the [hardware notes](hardware/README.md).
+The ESP32-WROOM-32 reads two DS18B20 probes on one bus and two horizontal magnetic floats on separate digital inputs. The DS3231 supplies calendar time. The prototype uses a JQC-3FF-S-Z relay module and an LM2596 converter. Reference designators and component values are in the [hardware notes](hardware/README.md).
 
 ## Operating Modes
 
@@ -63,7 +63,7 @@ The thesis reports a scheduled pump cycle that ended when the lower float closed
 | Directory | Contents |
 | --- | --- |
 | [firmware](firmware/README.md) | Original Arduino sketch and environment notes |
-| [hardware](hardware/README.md) | Schematic, component list and connection table |
+| [hardware](hardware/README.md) | Circuit schematic and bill of materials |
 | [mobile-app](mobile-app/README.md) | App Inventor project, block diagrams and interface photos |
 | [prototype-photos](prototype-photos/) | Photographs of the control unit, sensors and power supply |
 | [docs](docs/) | Control logic, test observations and simulation results |
