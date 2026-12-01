@@ -6,7 +6,10 @@ The Android application communicates with the ESP32 controller over Bluetooth. I
 
 ## 1. Application project
 
-[Automatic_Pump.aia](Automatic_Pump.aia) is the MIT App Inventor source project.
+| File | Purpose |
+| --- | --- |
+| [Automatic_Pump.aia](Automatic_Pump.aia) | Source project. Open it in MIT App Inventor to edit the interface and application blocks. |
+| [Automatic_Pump2.apk](Automatic_Pump2.apk) | Android installation package. Download the file to your phone and open it to install the app. |
 
 ## 2. How the blocks work
 

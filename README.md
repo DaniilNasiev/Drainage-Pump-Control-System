@@ -45,7 +45,7 @@ The [Arduino sketch](firmware/APP/APP.ino) is an original standalone source file
 
 ## Mobile Application
 
-The Android interface was built in MIT App Inventor. It displays temperatures, last pump start, mode, pump state and schedule. The operator can request emergency mode over Bluetooth. The [App Inventor source project](mobile-app/Automatic_Pump.aia) is included. The [application notes](mobile-app/README.md) show the original connection, command and receive blocks. [Phone and controller during operation](mobile-app/screenshots/bluetooth-bench.jpg).
+The Android interface was built in MIT App Inventor. It displays temperatures, last pump start, mode, pump state and schedule. The operator can request emergency mode over Bluetooth. Download the [source project](mobile-app/Automatic_Pump.aia) to edit the app in MIT App Inventor or the [APK](mobile-app/Automatic_Pump2.apk) to install it on Android. The [application notes](mobile-app/README.md) show the original connection, command and receive blocks. [Phone and controller during operation](mobile-app/screenshots/bluetooth-bench.jpg).
 
 ## Prototype Photos
 
