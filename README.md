@@ -41,7 +41,7 @@ The thesis reports postponing a cold start by one hour. The order of checks in t
 
 ## Firmware
 
-The [Arduino sketch](firmware/APP/APP.ino) is an original standalone source file. This archive version includes Bluetooth telemetry, an invalid-float-state message and RTC initialization. The exact revision flashed during the thesis tests is unknown. See the [firmware notes](firmware/README.md) for board requirements and libraries.
+The [Arduino sketch](firmware/APP.ino) is an original standalone source file. This archive version includes Bluetooth telemetry, an invalid-float-state message and RTC initialization. The exact revision flashed during the thesis tests is unknown. See the [firmware notes](firmware/README.md) for libraries and the Bluetooth connection.
 
 ## Mobile Application
 

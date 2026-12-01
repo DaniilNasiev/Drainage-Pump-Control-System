@@ -2,10 +2,18 @@
 
 # Firmware
 
-[APP.ino](APP/APP.ino) is the original Arduino C++ sketch, copied byte for byte. Its archive name refers to the firmware variant that communicates with the phone. The Android block program is documented [separately](../mobile-app/README.md).
+[APP.ino](APP.ino) is a copy of the original Arduino IDE sketch for flashing the ESP32.
 
-Open `APP/APP.ino` in Arduino IDE. The target is a classic ESP32 with Bluetooth serial support. The sketch includes the Arduino ESP32 core interfaces Wire, Preferences and BluetoothSerial, plus OneWire, DallasTemperature, LiquidCrystal_I2C, RTClib and Keypad. The archive does not specify a board profile, core version or library versions sufficient to reproduce a particular binary. Build and hardware verification are pending.
+## Libraries
 
-In `setup()`, the sketch starts the serial console at 115200 baud, initializes the probes, Bluetooth, clock and LCD, and displays the year-entry prompt. An RTC initialization failure stops execution. On first initialization with a clear NVS flag, it sets the RTC from the sketch compilation timestamp. The Preferences flag records that initialization. Schedule entries and the last start timestamp are kept in RAM.
+| Library | Role in the sketch |
+| --- | --- |
+| `OneWire`, `DallasTemperature` | Communicate over the 1-Wire bus and read the two DS18B20 temperature probes. |
+| `Wire`, `LiquidCrystal_I2C`, `RTClib` | Communicate with the LCD2004 display and DS3231 real-time clock over I²C. |
+| `Keypad` | Read schedule entries and commands from the matrix keypad. |
+| `Preferences` | Store the clock initialization flag in nonvolatile memory. |
+| `BluetoothSerial` | Send readings to the phone and receive commands over Bluetooth Classic. |
 
-The archive also contains a Bluetooth variant named `Pump_Automatic`, several `Final` variants and peripheral experiments. This selection uses `APP` because it includes the phone interface, RTC setup and explicit error reporting. No build record ties a particular sketch to the photographed demonstration.
+## Connecting to the app
+
+In the [Android app](../mobile-app/README.md), select the paired device `ESP32_Automatic_Pump`. The controller sends water and air temperatures, the last pump start time, operating mode, pump state and schedule. The emergency-mode button sends `*` to enter emergency mode from the waiting state or to exit it.
