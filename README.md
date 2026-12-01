@@ -4,31 +4,30 @@
 
 ## Project Overview
 
-A breadboard controller for a submersible drainage pump. At a scheduled time, the ESP32 reads two float switches and checks the temperature of both the water and the surrounding air. A relay switches the pump, a local display shows the readings, and an Android phone can monitor the controller over Bluetooth.
+The ESP32-based controller operates a submersible pump in two modes. Scheduled operation is designed to account for the risk of freezing and reduce energy consumption. At the scheduled time, the controller checks the water level and the temperatures of both the water and the surrounding air. It starts the pump when the start conditions are met. In emergency mode, the float switches control the pump.
 
-## Master's Thesis
+The mobile app connects to the ESP32 over Bluetooth and displays the system status.
 
-*Automatic Control System for Submersible Pumps in Drainage Wells* (2024). The study covers the drainage-well model, controller design, prototype assembly and bench tests. The temperature check addresses a practical problem in seasonal drainage: the water can be above freezing while the surrounding air is already cold.
+## Circuit Schematic
 
-## System Architecture
+![Controller circuit schematic](hardware/controller-schematic.jpg)
 
-```mermaid
-flowchart LR
-    F[Upper and lower floats] -->|Digital inputs| E[ESP32]
-    T[Water and air probes] -->|1-Wire| E
-    K[4 × 4 keypad] --> E
-    R[DS3231 clock] -->|I²C| E
-    E -->|I²C| L[20 × 4 LCD]
-    E -->|GPIO 26| S[Relay module]
-    S --> P[12 V pump]
-    E <-->|Bluetooth Classic serial| A[Android app]
-```
+## Bill of materials
 
-![Electrical schematic showing the controller, sensor inputs, switching circuit and supply](hardware/controller-schematic.jpg)
-
-## Hardware Components
-
-The ESP32-WROOM-32 reads two DS18B20 probes on one bus and two horizontal magnetic floats on separate digital inputs. The DS3231 supplies calendar time. The prototype uses a JQC-3FF-S-Z relay module and an LM2596 converter. Reference designators and component values are in the [hardware notes](hardware/README.md).
+| Designator | Component | Quantity / value |
+| --- | --- | --- |
+| DD1 | DS3231 real-time clock | 1 |
+| DD2–DD3 | DS18B20 digital temperature probe | 2 |
+| DD4 | ESP32-WROOM-32 development board | 1 |
+| DD5 | LCD2004 character display, I²C interface | 1 / 20 × 4 |
+| DD6 | LM2596 step-down module | 1 |
+| HL1 | F5 SL3 indicator LED | 1 |
+| K1 | JQC-3FF-S-Z relay module | 1 |
+| M1 | Submersible pump | 1 / 12 V |
+| R1–R4 | CF-25 resistors | 4 / 4.7 kΩ, 0.25 W |
+| SB1–SB16 | Matrix keypad | 1 / 4 × 4 |
+| SF1–SF2 | FCH21PDD05X horizontal magnetic float switches | 2 |
+| Supply | B2L080ESB | 1 / 12 V |
 
 ## Operating Modes
 
@@ -37,7 +36,7 @@ The ESP32-WROOM-32 reads two DS18B20 probes on one bus and two horizontal magnet
 | Scheduled | A stored date and minute match the clock, the upper float signals high water, the lower input is inactive and both temperature readings exceed 0 °C. | The lower float signals the low-water level during a normal pumping cycle. |
 | Emergency response | The operator selects the mode. The floats control pumping independently of the clock and temperatures. | The lower float signals low water. The operator can exit the mode with `*`. |
 
-The thesis reports postponing a cold start by one hour. The order of checks in the archived sketch affects which input combinations actually trigger that postponement. See the [control sequence and implementation limits](docs/control.md).
+The thesis reports postponing a cold start by one hour. The order of checks in the archived sketch affects which input combinations actually trigger that postponement.
 
 ## Firmware
 
@@ -56,7 +55,7 @@ The Android interface was built in MIT App Inventor. It displays temperatures, l
 
 ## Testing and Results
 
-The thesis reports a scheduled pump cycle that ended when the lower float closed, a cold-start test that moved a 14:05 entry to 15:05, and a level-only emergency-mode test. The Simulink study used a 3.5 m upper threshold and a 1.0 m lower threshold. Those values belong to the model. See the [test evidence and its limits](docs/testing.md).
+The thesis reports a scheduled pump cycle that ended when the lower float closed, a cold-start test that moved a 14:05 entry to 15:05, and a level-only emergency-mode test. The Simulink study used a 3.5 m upper threshold and a 1.0 m lower threshold. Those values belong to the model.
 
 ## Repository Structure
 
@@ -66,4 +65,3 @@ The thesis reports a scheduled pump cycle that ended when the lower float closed
 | [hardware](hardware/README.md) | Circuit schematic and bill of materials |
 | [mobile-app](mobile-app/README.md) | App Inventor project, block diagrams and interface photos |
 | [prototype-photos](prototype-photos/) | Photographs of the control unit, sensors and power supply |
-| [docs](docs/) | Control logic, test observations and simulation results |
