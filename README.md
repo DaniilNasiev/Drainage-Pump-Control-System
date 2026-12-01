@@ -31,12 +31,31 @@ The mobile app connects to the ESP32 over Bluetooth and displays the system stat
 
 ## Operating Modes
 
-| Mode | Start condition | Stop condition |
-| --- | --- | --- |
-| Scheduled | A stored date and minute match the clock, the upper float signals high water, the lower input is inactive and both temperature readings exceed 0 °C. | The lower float signals the low-water level during a normal pumping cycle. |
-| Emergency response | The operator selects the mode. The floats control pumping independently of the clock and temperatures. | The lower float signals low water. The operator can exit the mode with `*`. |
+The controller starts the pump when the start conditions are met. Table 1 gives an example schedule for checking these conditions in a sharply continental climate.
 
-The thesis reports postponing a cold start by one hour. The order of checks in the archived sketch affects which input combinations actually trigger that postponement.
+**Table 1 — Schedule for checking pump start conditions in a sharply continental climate**
+
+| Month | Days of the month | Check times |
+| --- | --- | --- |
+| March | 1–10 | 12:00 |
+| March | 11–20 | 12:00, 18:00 |
+| March | 21–31 | 10:00, 15:00, 20:00 |
+| April | 1–15 | 10:00, 15:00, 20:00 |
+| April | 16–30 | 10:00, 16:00, 22:00 |
+| May–September | Every day | 10:00, 16:00, 22:00 |
+| October | 1–10 | 10:00, 15:00, 20:00 |
+| October | 11–20 | 12:00, 18:00 |
+| October | 21–31 | 12:00 |
+
+Adjust the schedule for the local climate. When a scheduled start time matches the real-time clock, the controller checks the water level in the well and the temperatures of the water and surrounding air. Table 2 shows the start logic described in the thesis.
+
+**Table 2 — Pump start conditions**
+
+| Water level in the drainage well | Water and ambient air temperature | Controller action | Pump state |
+| --- | --- | --- | --- |
+| At the lower float switch | Any | Monitors water and air temperatures and tracks the water level until it reaches the upper switch. | Off |
+| At the upper float switch | < 0 °C | Records the time of the last start attempt and the reason for cancellation. Defers the next attempt by one hour. | Off |
+| At the upper float switch | > 0 °C | Records the pump start time. | Running |
 
 ## Firmware
 
