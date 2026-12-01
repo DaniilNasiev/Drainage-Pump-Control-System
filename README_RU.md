@@ -79,14 +79,14 @@
 
 Android-приложение связывается с контроллером ESP32 по Bluetooth. На телефоне видны температура воды и воздуха, время последнего включения насоса, режим работы, состояние насоса и расписание. С телефона можно включить и отключить режим экстренного реагирования.
 
-### 1. Проект приложения
+### Проект приложения
 
 | Файл | Назначение |
 | --- | --- |
 | [Automatic_Pump.aia](mobile-app/Automatic_Pump.aia) | Исходный проект. Откройте его в MIT App Inventor, чтобы редактировать интерфейс и блоки приложения. |
 | [Automatic_Pump2.apk](mobile-app/Automatic_Pump2.apk) | Установочный пакет для Android. Скачайте файл на телефон и откройте его, чтобы установить приложение. |
 
-### 2. Как построены блоки
+### Как построены блоки
 
 **Подключение по Bluetooth.** При открытии списка приложение показывает сопряжённые устройства. Выберите `ESP32_Automatic_Pump`. После успешного соединения появляется надпись «Соединено с ESP32» и запускается таймер приёма данных.
 
@@ -100,7 +100,7 @@ Android-приложение связывается с контроллером 
 
 ![Блоки разбора сообщения и обновления экрана — рисунок 5.14](mobile-app/blocks/receive-data.png)
 
-### 3. Как выглядит приложение
+### Как выглядит приложение
 
 **Интерфейс до подключения.** Вверху находится кнопка подключения к серверу. Ниже расположены поля показаний, область расписания и жёлтая кнопка экстренного режима.
 
@@ -112,14 +112,39 @@ Android-приложение связывается с контроллером 
 
 ## Фотографии макета
 
-| Макет блока управления | Датчики температуры и уровня | Источник питания |
-| --- | --- | --- |
-| ![Макет блока управления](prototype-photos/control-unit-prototype.jpg) | ![Датчики температуры и уровня](prototype-photos/level-and-temperature-sensors.jpg) | ![Источник питания](prototype-photos/power-supply-lm2596.jpg) |
-| Матричная клавиатура и ЖК-дисплей. | Датчики подключены к ESP32 на макетной плате. | Блок питания и понижающий преобразователь LM2596. |
-
-| Изменённое время автозапуска системы | Показания дисплея в режиме экстренного реагирования |
-| --- | --- |
-| ![Изменённое время автозапуска системы](prototype-photos/rescheduled-start.jpg) | ![Показания дисплея в режиме экстренного реагирования](prototype-photos/emergency-mode-display.jpg) |
+<table align="center">
+  <tr>
+    <td colspan="2" align="center" valign="top">
+      <a href="prototype-photos/control-unit-prototype.jpg"><img src="prototype-photos/control-unit-prototype.jpg" width="560" alt="ESP32, матричная клавиатура и ЖК-дисплей"></a><br>
+      <strong>Макет блока управления</strong><br>
+      <sub>ESP32, матричная клавиатура и ЖК-дисплей</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="prototype-photos/level-and-temperature-sensors.jpg"><img src="prototype-photos/level-and-temperature-sensors.jpg" width="320" alt="Поплавковые выключатели и температурные датчики на макетной плате"></a><br>
+      <strong>Датчики температуры и уровня</strong><br>
+      <sub>Поплавковые выключатели и температурные датчики на макетной плате</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="prototype-photos/power-supply-lm2596.jpg"><img src="prototype-photos/power-supply-lm2596.jpg" width="320" alt="Блок питания и понижающий преобразователь LM2596"></a><br>
+      <strong>Источник питания</strong><br>
+      <sub>Блок питания и понижающий преобразователь LM2596</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="prototype-photos/rescheduled-start.jpg"><img src="prototype-photos/rescheduled-start.jpg" width="210" alt="Новое время пуска на дисплее контроллера"></a><br>
+      <strong>Изменённое время автозапуска</strong><br>
+      <sub>Новое время пуска на дисплее контроллера</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="prototype-photos/emergency-mode-display.jpg"><img src="prototype-photos/emergency-mode-display.jpg" width="210" alt="Показания датчиков и текущий режим на дисплее"></a><br>
+      <strong>Режим экстренного реагирования</strong><br>
+      <sub>Показания датчиков и текущий режим на дисплее</sub>
+    </td>
+  </tr>
+</table>
 
 ## Структура репозитория
 

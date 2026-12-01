@@ -79,14 +79,14 @@ In the [Android app](mobile-app/README.md), select the paired device `ESP32_Auto
 
 The Android application communicates with the ESP32 controller over Bluetooth. It displays water and air temperatures, the last pump start time, operating mode, pump state and schedule. The operator can enter and exit emergency mode from the phone.
 
-### 1. Application project
+### Application project
 
 | File | Purpose |
 | --- | --- |
 | [Automatic_Pump.aia](mobile-app/Automatic_Pump.aia) | Source project. Open it in MIT App Inventor to edit the interface and application blocks. |
 | [Automatic_Pump2.apk](mobile-app/Automatic_Pump2.apk) | Android installation package. Download the file to your phone and open it to install the app. |
 
-### 2. How the blocks work
+### How the blocks work
 
 **Bluetooth connection.** Opening the device list displays paired devices. Select `ESP32_Automatic_Pump`. Once connected, the app displays “Соединено с ESP32” (“Connected to ESP32”) and starts the receive timer.
 
@@ -100,7 +100,7 @@ The Android application communicates with the ESP32 controller over Bluetooth. I
 
 ![Blocks for parsing the message and updating the display, figure 5.14](mobile-app/blocks/receive-data.png)
 
-### 3. Application interface
+### Application interface
 
 **Before connection.** The button at the top connects to the server. Below it are the reading fields, schedule area and yellow emergency-mode button.
 
@@ -112,14 +112,39 @@ The Android application communicates with the ESP32 controller over Bluetooth. I
 
 ## Prototype Photos
 
-| Control unit prototype | Temperature and level sensors | Power supply |
-| --- | --- | --- |
-| ![Control unit prototype](prototype-photos/control-unit-prototype.jpg) | ![Temperature and level sensors](prototype-photos/level-and-temperature-sensors.jpg) | ![Power supply](prototype-photos/power-supply-lm2596.jpg) |
-| Matrix keypad and LCD. | Sensors connected to the ESP32 on the breadboard. | Power supply and LM2596 step-down converter. |
-
-| Rescheduled automatic start time | Display readings in emergency mode |
-| --- | --- |
-| ![Rescheduled automatic start time](prototype-photos/rescheduled-start.jpg) | ![Display readings in emergency mode](prototype-photos/emergency-mode-display.jpg) |
+<table align="center">
+  <tr>
+    <td colspan="2" align="center" valign="top">
+      <a href="prototype-photos/control-unit-prototype.jpg"><img src="prototype-photos/control-unit-prototype.jpg" width="560" alt="ESP32, matrix keypad and LCD"></a><br>
+      <strong>Control unit prototype</strong><br>
+      <sub>ESP32, matrix keypad and LCD</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="prototype-photos/level-and-temperature-sensors.jpg"><img src="prototype-photos/level-and-temperature-sensors.jpg" width="320" alt="Float switches and temperature probes connected to the breadboard"></a><br>
+      <strong>Temperature and level sensors</strong><br>
+      <sub>Float switches and temperature probes connected to the breadboard</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="prototype-photos/power-supply-lm2596.jpg"><img src="prototype-photos/power-supply-lm2596.jpg" width="320" alt="Power supply and LM2596 step-down converter"></a><br>
+      <strong>Power supply</strong><br>
+      <sub>Power supply and LM2596 step-down converter</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="prototype-photos/rescheduled-start.jpg"><img src="prototype-photos/rescheduled-start.jpg" width="210" alt="Updated start time on the controller display"></a><br>
+      <strong>Rescheduled automatic start</strong><br>
+      <sub>Updated start time on the controller display</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="prototype-photos/emergency-mode-display.jpg"><img src="prototype-photos/emergency-mode-display.jpg" width="210" alt="Sensor readings and operating mode on the LCD"></a><br>
+      <strong>Emergency mode</strong><br>
+      <sub>Sensor readings and operating mode on the LCD</sub>
+    </td>
+  </tr>
+</table>
 
 ## Repository Structure
 

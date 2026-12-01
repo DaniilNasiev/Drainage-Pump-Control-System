@@ -4,14 +4,14 @@
 
 The Android application communicates with the ESP32 controller over Bluetooth. It displays water and air temperatures, the last pump start time, operating mode, pump state and schedule. The operator can enter and exit emergency mode from the phone.
 
-## 1. Application project
+## Application project
 
 | File | Purpose |
 | --- | --- |
 | [Automatic_Pump.aia](Automatic_Pump.aia) | Source project. Open it in MIT App Inventor to edit the interface and application blocks. |
 | [Automatic_Pump2.apk](Automatic_Pump2.apk) | Android installation package. Download the file to your phone and open it to install the app. |
 
-## 2. How the blocks work
+## How the blocks work
 
 **Bluetooth connection.** Opening the device list displays paired devices. Select `ESP32_Automatic_Pump`. Once connected, the app displays “Соединено с ESP32” (“Connected to ESP32”) and starts the receive timer.
 
@@ -25,7 +25,7 @@ The Android application communicates with the ESP32 controller over Bluetooth. I
 
 ![Blocks for parsing the message and updating the display, figure 5.14](blocks/receive-data.png)
 
-## 3. Application interface
+## Application interface
 
 **Before connection.** The button at the top connects to the server. Below it are the reading fields, schedule area and yellow emergency-mode button.
 
