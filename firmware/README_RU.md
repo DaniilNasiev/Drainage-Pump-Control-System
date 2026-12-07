@@ -2,7 +2,7 @@
 
 # Прошивка
 
-[APP.ino](APP.ino) — копия исходного скетча Arduino IDE для прошивки ESP32.
+[Drainage-Pump-Control-System.ino](Drainage-Pump-Control-System/Drainage-Pump-Control-System.ino) — копия исходного скетча Arduino IDE для прошивки ESP32. Для открытия в Arduino IDE сохраните папку `Drainage-Pump-Control-System` целиком и откройте одноимённый файл `.ino` внутри неё.
 
 ## Библиотеки
 

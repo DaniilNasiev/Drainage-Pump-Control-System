@@ -59,7 +59,7 @@ Adjust the schedule for the local climate. When a scheduled start time matches t
 
 ## Firmware
 
-[APP.ino](firmware/APP.ino) is a copy of the original Arduino IDE sketch for flashing the ESP32.
+[Drainage-Pump-Control-System.ino](firmware/Drainage-Pump-Control-System/Drainage-Pump-Control-System.ino) is a copy of the original Arduino IDE sketch for flashing the ESP32. To open the sketch in Arduino IDE, keep the entire `Drainage-Pump-Control-System` folder and open the matching `.ino` file inside it.
 
 ### Libraries
 
